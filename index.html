@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Endless</title>
+    <link rel="stylesheet" href="styles.css?v=endless7" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Endless game canvas"></canvas>
+
+    <main class="hud" aria-label="game interface">
+      <section class="topbar">
+        <div class="brand">
+          <span class="brand-mark">EN</span>
+          <div>
+            <h1>Endless</h1>
+            <p><span id="regionName">晨曦海崖</span> · <span id="levelText">Lv 1</span></p>
+          </div>
+        </div>
+        <div class="quest">
+          <span>主線</span>
+          <strong id="questText">喚醒三座風塔</strong>
+        </div>
+      </section>
+
+      <section class="meters" aria-label="status">
+        <div class="meter hp"><span id="hpBar"></span></div>
+        <div class="meter stamina"><span id="staminaBar"></span></div>
+        <div class="meter xp"><span id="xpBar"></span></div>
+      </section>
+
+      <section class="materials" aria-label="materials">
+        <span>金幣 <strong id="coinText">0</strong></span>
+        <span>等級之書 <strong id="bookText">0</strong></span>
+        <span>微風的氣息 <strong id="breathText">0</strong></span>
+        <span id="levelReq">升等：金幣 20 · 等級之書 1</span>
+      </section>
+
+      <section class="bottom-left">
+        <div class="minimap">
+          <canvas id="map" width="160" height="160" aria-label="mini map"></canvas>
+        </div>
+        <div class="prompt" id="prompt">WASD 移動 · Shift 衝刺 · J 攻擊 · K 元素爆發 · E 互動 · Q 指引 · U 升等</div>
+      </section>
+
+      <section class="bottom-right">
+        <button class="skill active" title="普通攻擊" aria-label="普通攻擊">J</button>
+        <button class="skill anemo" title="風元素爆發" aria-label="風元素爆發">K</button>
+        <button class="skill glide" title="滑翔" aria-label="滑翔">␣</button>
+        <button class="skill guide" title="風向指引" aria-label="風向指引">Q</button>
+        <button id="settingsGear" class="settings-gear" type="button" aria-label="設定">⚙</button>
+      </section>
+
+      <section class="settings-panel" id="settingsPanel" aria-label="音量調整">
+        <div class="settings-header">
+          <span>BGM 音量</span>
+          <button id="settingsClose" class="settings-close" type="button" aria-label="關閉">✕</button>
+        </div>
+        <input id="bgmVolume" type="range" min="0" max="100" value="16" />
+      </section>
+
+      <section class="mobile-controls" aria-label="mobile controls">
+        <div class="dpad">
+          <button class="mobile-key up" data-key="w" aria-label="上">↑</button>
+          <button class="spacer" aria-hidden="true"></button>
+          <button class="mobile-key guide" data-action="guide" aria-label="指引">Q</button>
+          <button class="mobile-key left" data-key="a" aria-label="左">←</button>
+          <button class="mobile-key down" data-key="s" aria-label="下">↓</button>
+          <button class="mobile-key right" data-key="d" aria-label="右">→</button>
+        </div>
+        <div class="action-buttons">
+          <button class="mobile-action attack" data-action="attack" aria-label="普通攻擊">J</button>
+          <button class="mobile-action skill" data-action="skill" aria-label="元素爆發">K</button>
+          <button class="mobile-key sprint" data-key="shift" aria-label="衝刺">⇧</button>
+          <button class="mobile-action interact" data-action="interact">E</button>
+          <button class="mobile-action levelup" data-action="levelup" aria-label="升級">U</button>
+        </div>
+      </section>
+
+      <section class="toast" id="toast" role="status"></section>
+    </main>
+
+    <div class="start" id="start">
+      <div class="start-inner">
+        <p class="eyebrow">OPEN WORLD ACTION RPG PROTOTYPE</p>
+        <h2>Endless</h2>
+        <p>收集金幣、等級之書與微風的氣息，突破等級限制，打穿風暴核心。</p>
+        <button id="startButton">開始冒險</button>
+      </div>
+    </div>
+
+    <script src="game.js?v=endless7"></script>
+  </body>
+</html>
